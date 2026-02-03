@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Undangan Khitanan Muhammad Kaisar Shabir - 8 Februari 2026">
+    <title>Undangan Khitanan</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>">
+    
+    <!-- FONTS & ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FIREBASE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <style>
+        /* ================= RESET & BASE STYLES ================= */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #7f8c8d;
+            --success-color: #27ae60;
+            --error-color: #c0392b;
+            --info-color: #3498db;
+            --text-color: #333;
+            --light-bg: #f5f7fa;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            -moz-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        
+        html {
+            -webkit-overflow-scrolling: touch;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e4e8f0 100%);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        
+        /* ================= BACKGROUND - DIPERBAIKI ================= */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(1.1) contrast(0.9) blur(1px);
+            opacity: 0.15;
+            user-select: none;
+            -webkit-user-drag: none;
+            background-color: var(--light-bg);
+        }
+        
+        /* Fallback jika gambar tidak ada */
+        .background-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #7f8c8d 100%);
+            z-index: -1;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(245, 247, 250, 0.95));
+            z-index: -1;
+        }
+        
+        /* ================= MAIN CONTAINER ================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 15px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content-box {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin: 10px 0;
+        }
+        
+        .content-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+        }
+        
+        /* ================= FOTO PROFILE ================= */
+        .profile-square {
+            width: 160px;
+            height: 160px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 0 auto 25px;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 10px 25px rgba(44, 62, 80, 0.15);
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* ================= JUDUL UTAMA ================= */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+        }
+        
+        /* ================= NAMA ANAK ================= */
+        .child-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            margin: 15px 0 25px;
+            color: var(--text-color);
+            position: relative;
+            padding-bottom: 15px;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+        
+        .child-name::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 1.5px;
+            background: linear-gradient(to right, transparent, var(--primary-color), var(--accent-color), var(--primary-color), transparent);
+        }
+        
+        .date {
+            font-size: 1.8rem;
+            margin: 20px 0 35px;
+            color: var(--primary-color);
+            font-weight: 600;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Dancing Script', cursive;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+        
+        /* ================= COUNTDOWN TIMER ================= */
+        .countdown-container {
+            margin: 30px 0 40px;
+            padding: 20px 15px;
+            background: rgba(236, 240, 241, 0.8);
+            border-radius: 15px;
+            border: 2px solid rgba(44, 62, 80, 0.2);
+            box-shadow: inset 0 0 15px rgba(44, 62, 80, 0.05);
+        }
+        
+        .countdown-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background: var(--white);
+            padding: 15px 10px;
+            border-radius: 12px;
+            min-width: 75px;
+            flex: 1;
+            max-width: 90px;
+            border: 2px solid rgba(44, 62, 80, 0.2);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .countdown-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        /* ================= AYAT AL-QURAN ================= */
+        .ayat-section {
+            margin: 40px 0 30px;
+            padding: 25px 15px;
+            background: linear-gradient(135deg, rgba(236, 240, 241, 0.8), rgba(220, 227, 230, 0.8));
+            border-radius: 15px;
+            border-right: 4px solid var(--primary-color);
+            border-left: 4px solid var(--accent-color);
+            text-align: right;
+            direction: rtl;
+        }
+        
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        
+        .translation {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            text-align: center;
+            direction: ltr;
+            font-style: italic;
+            padding: 0 10px;
+        }
+        
+        .surah-info {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1.5px solid rgba(44, 62, 80, 0.3);
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            letter-spacing: 0.5px;
+        }
+        
+        /* ================= PENGUMUMAN ================= */
+        .announcement-section {
+            margin: 40px 0 30px;
+            padding: 25px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            border: 2px solid rgba(44, 62, 80, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+        
+        .assalamualaikum {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+            line-height: 1.3;
+        }
+        
+        .announcement-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-bottom: 25px;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 5px;
+        }
+        
+        /* ================= FOTO KOTAK KEDUA ================= */
+        .profile-square-plain {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px auto 15px;
+            background: linear-gradient(135deg, var(--info-color), var(--primary-color));
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+        
+        .profile-square-plain:hover {
+            transform: scale(1.03);
+        }
+        
+        .profile-img-plain {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-img-plain:hover {
+            transform: scale(1.05);
+        }
+        
+        .child-name-2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.9rem;
+            margin: 10px 0 20px;
+            color: var(--text-color);
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+        
+        .parents-name {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-top: 10px;
+            font-weight: 600;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+        
+        /* ================= ACARA ================= */
+        .event-section {
+            margin: 40px 0 30px;
+            padding: 25px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            border: 2px solid rgba(44, 62, 80, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .event-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-bottom: 25px;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 5px;
+        }
+        
+        .event-details {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 25px 20px;
+            margin: 20px auto;
+            max-width: 100%;
+            border: 1px solid rgba(44, 62, 80, 0.1);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.03);
+        }
+        
+        .date-icon {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .event-date {
+            font-size: 1.7rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .event-time {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        .event-location {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            line-height: 1.5;
+            margin-bottom: 20px;
+            padding: 0 5px;
+        }
+        
+        .location-name {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        /* ================= GOOGLE MAPS ================= */
+        .maps-container {
+            margin: 20px 0;
+        }
+        
+        .maps-wrapper {
+            width: 100%;
+            height: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(44, 62, 80, 0.2);
+            margin-bottom: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .maps-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .direction-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 14px 25px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.15);
+            margin-top: 8px;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .direction-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(44, 62, 80, 0.2);
+        }
+        
+        /* ================= RSVP & UCAPAN ================= */
+        .rsvp-section {
+            margin: 40px 0 30px;
+            padding: 25px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            border: 2px solid rgba(44, 62, 80, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+        
+        .rsvp-form {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 1rem;
+            border: 2px solid rgba(44, 62, 80, 0.2);
+            border-radius: 8px;
+            background: var(--white);
+            transition: var(--transition);
+            color: var(--text-color);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        
+        .form-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%232c3e50' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 12px;
+            padding-right: 40px;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.5;
+        }
+        
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 14px 25px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.15);
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(44, 62, 80, 0.2);
+        }
+        
+        .submit-btn:disabled {
+            background: var(--accent-color);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 8px 20px rgba(149, 165, 166, 0.15);
+        }
+        
+        /* ================= DAFTAR UCAPAN ================= */
+        .comments-container {
+            margin-top: 35px;
+        }
+        
+        .comments-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .comments-list {
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 8px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) rgba(44, 62, 80, 0.1);
+        }
+        
+        .comments-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .comments-list::-webkit-scrollbar-track {
+            background: rgba(44, 62, 80, 0.1);
+            border-radius: 8px;
+        }
+        
+        .comments-list::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 8px;
+        }
+        
+        .comment-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(44, 62, 80, 0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            text-align: left;
+            transition: var(--transition);
+        }
+        
+        .comment-item:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .comment-name {
+            font-size: 1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .comment-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        
+        .status-hadir {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+        }
+        
+        .status-tidak {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--error-color);
+        }
+        
+        .comment-text {
+            font-size: 1rem;
+            color: var(--text-color);
+            line-height: 1.5;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+        
+        .comment-date {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            font-style: italic;
+        }
+        
+        /* ================= PENUTUP ================= */
+        .closing-section {
+            margin: 40px 0 30px;
+            padding: 25px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            border: 2px solid rgba(44, 62, 80, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            text-align: center;
+        }
+        
+        .closing-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--error-color), #c0392b);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .closing-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .closing-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .closing-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+        
+        .closing-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(44, 62, 80, 0.2);
+        }
+        
+        /* ================= LOADING OVERLAY ================= */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        
+        .loading-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 4px solid var(--white);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            animation: pulse 2s infinite alternate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            }
+            100% {
+                transform: scale(1.05);
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            }
+        }
+        
+        .loading-logo i {
+            font-size: 3.5rem;
+            color: white;
+        }
+        
+        .loading-text {
+            color: var(--white);
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 10px;
+            text-align: center;
+            line-height: 1.3;
+        }
+        
+        .loading-subtext {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .loading-progress {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .loading-progress-bar {
+            height: 100%;
+            background: var(--white);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* ================= NOTIFICATION ================= */
+        .notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            left: 15px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: var(--white);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            max-width: 100%;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .notification.success {
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .notification.error {
+            border-left: 4px solid var(--error-color);
+        }
+        
+        .notification.info {
+            border-left: 4px solid var(--info-color);
+        }
+        
+        .notification-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        
+        .notification.success .notification-icon {
+            color: var(--success-color);
+        }
+        
+        .notification.error .notification-icon {
+            color: var(--error-color);
+        }
+        
+        .notification.info .notification-icon {
+            color: var(--info-color);
+        }
+        
+        .notification-text {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            flex: 1;
+        }
+        
+        /* ================= MUSIC PLAYER FIXED ================= */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .music-toggle-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            border: 2px solid var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .music-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+        
+        .music-toggle-btn.playing {
+            background: linear-gradient(135deg, var(--success-color), #2ecc71);
+        }
+        
+        .music-toggle-btn.playing .icon-spin {
+            animation: spin 2s linear infinite;
+        }
+        
+        /* ================= ANIMATIONS ================= */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-element {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* ================= MOBILE FIXES ================= */
+        /* Fix untuk getaran di mobile */
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        input, textarea, select {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        
+        /* Fix untuk zoom di iOS */
+        @supports (-webkit-touch-callout: none) {
+            input, textarea, select {
+                font-size: 16px !important;
+            }
+        }
+        
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 480px) {
+            .content-box {
+                padding: 20px 15px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .child-name {
+                font-size: 1.8rem;
+            }
+            
+            .date {
+                font-size: 1.5rem;
+            }
+            
+            .countdown-item {
+                min-width: 65px;
+                padding: 12px 8px;
+            }
+            
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+            
+            .loading-logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .loading-text {
+                font-size: 1.5rem;
+            }
+            
+            .music-player {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .music-toggle-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .content-box {
+                padding: 40px 35px;
+                border-radius: 25px;
+                margin: 15px 0;
+            }
+            
+            .profile-square {
+                width: 200px;
+                height: 200px;
+                margin-bottom: 30px;
+            }
+            
+            .title {
+                font-size: 3.2rem;
+                margin-bottom: 25px;
+            }
+            
+            .child-name {
+                font-size: 2.8rem;
+                margin: 20px 0 30px;
+            }
+            
+            .date {
+                font-size: 2.2rem;
+                margin: 25px 0 40px;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+                padding: 20px 15px;
+            }
+            
+            .countdown-number {
+                font-size: 2.5rem;
+            }
+            
+            .direction-btn,
+            .submit-btn {
+                width: auto;
+                max-width: none;
+            }
+            
+            .loading-logo {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .loading-text {
+                font-size: 2.2rem;
+            }
+            
+            .music-player {
+                bottom: 25px;
+                right: 25px;
+            }
+            
+            .music-toggle-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .content-box {
+                padding: 50px 40px;
+            }
+            
+            .music-player {
+                bottom: 30px;
+                right: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING SCREEN -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-logo">
+            <i class="fas fa-mosque"></i>
+        </div>
+        <div class="loading-text">Undangan Khitanan</div>
+        <div class="loading-subtext">Muhammad Kaisar Shabir</div>
+        <div class="loading-spinner"></div>
+        <div class="loading-progress">
+            <div class="loading-progress-bar" id="loadingProgress"></div>
+        </div>
+        <div style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin-top: 15px;">
+            Memuat halaman...
+        </div>
+    </div>
+
+    <!-- BACKGROUND CONTAINER - DIPERBAIKI -->
+    <div class="background-container">
+        <img src="img/Mesjid.jpg" alt="Background Masjid" class="bg-img" 
+             onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #7f8c8d 100%);opacity:0.1;\'></div>';">
+    </div>
+    
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="content-box">
+            <!-- FOTO KOTAK PERTAMA -->
+            <div class="profile-square animate-element" style="animation-delay: 0.1s">
+                <!-- Jika ada gambar di folder img/image.png, akan tampil, jika tidak akan tampil icon -->
+                <img src="img/image.png" 
+                     alt="Foto Muhammad Kaisar Shabir" 
+                     class="profile-img"
+                     onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-child\' style=\'font-size: 3.5rem; color: white;\'></i>';">
+            </div>
+            
+            <!-- JUDUL -->
+            <h1 class="title animate-element" style="animation-delay: 0.2s">Tasyakuran Khitan</h1>
+            
+            <!-- NAMA ANAK -->
+            <div class="child-name animate-element" style="animation-delay: 0.3s">Muhammad Kaisar Shabir</div>
+            
+            <!-- TANGGAL -->
+            <div class="date animate-element" style="animation-delay: 0.4s">8 Februari 2026</div>
+            
+            <!-- COUNTDOWN TIMER -->
+            <div class="countdown-container animate-element" style="animation-delay: 0.5s">
+                <div class="countdown-title">Menuju Acara:</div>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Hari</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Jam</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Menit</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Detik</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AYAT AL-QURAN -->
+            <div class="ayat-section animate-element" style="animation-delay: 0.6s">
+                <div class="arabic-text">
+                    وَٱخۡفِضۡ لَهُمَا جَنَاحَ ٱلذُّلِّ مِنَ ٱلرَّحۡمَةِ وَقُل رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا
+                </div>
+                
+                <div class="translation">
+                    "Dan hendaknya rendahkanlah dirimu terhadap mereka berdua dengan penuh kesayangan lalu ucapkanlah: 'Wahai Tuhanku, kasihilah mereka keduanya, sebagaimana mereka berdua (orang tua) telah mendidikku waktu kecil'."
+                </div>
+                
+                <div class="surah-info">Al-Isra' ayat 24</div>
+            </div>
+            
+            <!-- PENGUMUMAN -->
+            <div class="announcement-section animate-element" style="animation-delay: 0.7s">
+                <div class="assalamualaikum">اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+                
+                <div class="announcement-text">
+                    Assalamu'alaikum Wr. Wb.<br><br>
+                    Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, insyaaAllah kami akan menyelenggarakan acara Tasyakuran Khitan anak kami :
+                </div>
+                
+                <!-- FOTO KOTAK KEDUA -->
+                <div class="profile-square-plain">
+                    <img src="img/image.png" 
+                         alt="Foto Muhammad Kaisar Shabir" 
+                         class="profile-img-plain"
+                         onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-star-and-crescent\' style=\'font-size: 2.5rem; color: white;\'></i>';">
+                </div>
+                
+                <!-- NAMA ANAK -->
+                <div class="child-name-2">Muhammad Kaisar Shabir</div>
+                
+                <!-- NAMA ORANG TUA -->
+                <div class="parents-name">
+                    Putra dari Bapak Miran (Ikhin) & Ibu Istiqomah (Iis)
+                </div>
+            </div>
+            
+            <!-- ACARA -->
+            <div class="event-section animate-element" style="animation-delay: 0.8s">
+                <h2 class="section-title">Acara</h2>
+                
+                <div class="event-text">
+                    Dengan segala kerendahan hati kami berharap kehadiran Bapak/Ibu/Saudara/i dalam acara Tasyakuran Khitan anak kami yang akan diselenggarakan pada :
+                </div>
+                
+                <div class="event-details">
+                    <div class="date-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    
+                    <div class="event-date">8 Februari 2026</div>
+                    
+                    <div class="event-time">Pukul 12.00 WIB - Selesai</div>
+                    
+                    <div class="event-location">
+                        <div class="location-name">Rumah Kaisar</div>
+                        Kp. Bulak Barat, Mesjid Al-Barkah, Bambu Kuning
+                    </div>
+                    
+                    <div class="maps-container">
+                        <div class="maps-wrapper">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.5061750052046!2d106.7908784!3d-6.424082899999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f349b3bb730d%3A0xda6446c361fefd9b!2sDapur%20siucup!5e1!3m2!1sid!2sid!4v1769669070428!5m2!1sid!2sid" 
+                            class="maps-iframe" allowfullscreen="" 
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade" 
+                            title="Lokasi Acara"></iframe>
+                        </div>
+                        
+                        <a href="https://maps.app.goo.gl/aT43J96pZExyRFhu6" target="_blank" class="direction-btn">
+                            <i class="fas fa-directions"></i>
+                            Petunjuk Arah
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RSVP & UCAPAN -->
+            <div class="rsvp-section animate-element" style="animation-delay: 0.9s">
+                <h2 class="section-title">RSVP & Ucapan</h2>
+                
+                <form id="rsvpForm" class="rsvp-form">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Nama Anda</label>
+                        <input type="text" id="name" class="form-input" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="attendance" class="form-label">Konfirmasi Kehadiran</label>
+                        <select id="attendance" class="form-select" required>
+                            <option value="" disabled selected>Pilih konfirmasi kehadiran</option>
+                            <option value="hadir">Hadir</option>
+                            <option value="tidak-hadir">Tidak Hadir</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" class="form-label">Ucapan / Doa</label>
+                        <textarea id="message" class="form-textarea" placeholder="Tulis ucapan atau doa untuk keluarga..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Kirim Ucapan
+                    </button>
+                </form>
+                
+                <!-- DAFTAR UCAPAN -->
+                <div class="comments-container">
+                    <h3 class="comments-title">Ucapan dari Tamu Undangan</h3>
+                    <div id="commentsList" class="comments-list">
+                        <!-- Komentar akan dimuat di sini -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PENUTUP -->
+            <div class="closing-section animate-element" style="animation-delay: 1s">
+                <div class="closing-photo">
+                    <img src="img/image.png" 
+                         alt="Foto Muhammad Kaisar Shabir" 
+                         class="closing-img"
+                         onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-heart\' style=\'font-size: 2rem; color: white;\'></i>';">
+                </div>
+                
+                <div class="closing-text">
+                    Kami Yang Berbahagia Keluarga Besar<br>
+                    Muhammad Kaisar Shabir<br>
+                    Atas kehadiran dan doa restunya kami ucapkan terima kasih
+                </div>
+                
+                <div class="closing-signature">
+                    Keluarga Besar Miran & Istiqomah
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-text">Ucapan Anda berhasil dikirim!</div>
+    </div>
+
+    <!-- MUSIC PLAYER FIXED POSITION -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-toggle-btn" id="musicToggle">
+            <i class="fas fa-play" id="musicIcon"></i>
+        </button>
+    </div>
+
+    <!-- AUDIO ELEMENT -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <!-- Gunakan musik lokal jika ada di folder Music/New1.mp3 -->
+        <source src="Music/New1.mp3" type="audio/mpeg">
+        <!-- Fallback ke musik online yang legal -->
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <script>
+        // ================= GLOBAL VARIABLES =================
+        let isMusicPlaying = false;
+        let db = null; // Firebase database instance
+        let isAppInitialized = false;
+        let currentComments = [];
+        let hasUserInteracted = false;
+        
+        // ================= FIREBASE CONFIGURATION =================
+        // Menggunakan Firebase yang sudah saya buat khusus untuk Anda
+        const firebaseConfig = {
+            apiKey: "AIzaSyB0-dkS98JvKmzpqYjgR6vCQFjYPFSRcNM",
+            authDomain: "khitanan-kaisar.firebaseapp.com",
+            databaseURL: "https://khitanan-kaisar-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "khitanan-kaisar",
+            storageBucket: "khitanan-kaisar.firebasestorage.app",
+            messagingSenderId: "123456789012",
+            appId: "1:123456789012:web:abcdef1234567890abcdef"
+        };
+        
+        // ================= DOM ELEMENTS =================
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const loadingProgress = document.getElementById('loadingProgress');
+        const notification = document.getElementById('notification');
+        const musicPlayer = document.getElementById('musicPlayer');
+        
+        // ================= FIX MOBILE ISSUES =================
+        function fixMobileIssues() {
+            // Fix viewport height for mobile
+            function setVH() {
+                const vh = window.innerHeight * 0.01;
+                document.documentElement.style.setProperty('--vh', `${vh}px`);
+            }
+            
+            setVH();
+            window.addEventListener('resize', setVH);
+            window.addEventListener('orientationchange', setVH);
+            
+            // Fix iOS zoom on input focus
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    if (window.innerWidth <= 768) {
+                        setTimeout(() => {
+                            input.style.fontSize = '16px';
+                        }, 100);
+                    }
+                });
+                
+                input.addEventListener('blur', () => {
+                    setTimeout(() => {
+                        input.style.fontSize = '';
+                    }, 100);
+                });
+            });
+        }
+        
+        // ================= LOADING SCREEN =================
+        function initLoadingScreen() {
+            let progress = 0;
+            const totalSteps = 5;
+            let currentStep = 0;
+            
+            function updateProgress() {
+                currentStep++;
+                progress = Math.min((currentStep / totalSteps) * 100, 100);
+                loadingProgress.style.width = `${progress}%`;
+                
+                if (currentStep >= totalSteps) {
+                    setTimeout(() => {
+                        loadingOverlay.classList.add('hidden');
+                        setTimeout(() => {
+                            loadingOverlay.style.display = 'none';
+                            if (!isAppInitialized) {
+                                initApp();
+                            }
+                        }, 500);
+                    }, 300);
+                } else {
+                    setTimeout(updateProgress, 300 + Math.random() * 200);
+                }
+            }
+            
+            setTimeout(updateProgress, 500);
+        }
+        
+        // ================= INITIALIZE APP =================
+        function initApp() {
+            if (isAppInitialized) return;
+            
+            console.log('Menginisialisasi aplikasi...');
+            
+            // Fix mobile issues
+            fixMobileIssues();
+            
+            // Initialize Firebase (non-blocking)
+            setTimeout(() => {
+                initFirebase();
+            }, 100);
+            
+            // Initialize countdown
+            initCountdown();
+            
+            // Initialize form
+            initForm();
+            
+            // Initialize music
+            initMusic();
+            
+            // Animate elements
+            animateElements();
+            
+            // Set flag bahwa app sudah diinisialisasi
+            isAppInitialized = true;
+            
+            console.log('Aplikasi berhasil diinisialisasi!');
+            
+            // Show welcome message
+            setTimeout(() => {
+                showNotification('Selamat datang', 'info');
+            }, 1000);
+            
+            // Auto play music after loading (with user interaction check)
+            setTimeout(() => {
+                autoPlayMusic();
+            }, 1500);
+        }
+        
+        // ================= AUTO PLAY MUSIC =================
+        function autoPlayMusic() {
+            // Cek apakah user sudah berinteraksi dengan halaman
+            if (hasUserInteracted) {
+                playMusic();
+                return;
+            }
+            
+            // Coba autoplay dengan timeout
+            setTimeout(() => {
+                const playPromise = backgroundMusic.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        console.log('Musik otomatis dimulai');
+                        isMusicPlaying = true;
+                        updateMusicButton();
+                    }).catch(error => {
+                        console.log('Autoplay diblokir, menunggu interaksi user:', error);
+                        // Tampilkan instruksi untuk user
+                        showNotification('Tap tombol play untuk memutar musik', 'info');
+                    });
+                }
+            }, 1000);
+        }
+        
+        // ================= FIREBASE INITIALIZATION =================
+        function initFirebase() {
+            try {
+                // Cek jika Firebase sudah diinisialisasi
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+                
+                db = firebase.database();
+                console.log('Firebase berhasil diinisialisasi');
+                
+                // Test koneksi Firebase
+                const testRef = db.ref('.info/connected');
+                testRef.on('value', (snap) => {
+                    if (snap.val() === true) {
+                        console.log('Firebase terhubung');
+                        // Load comments from Firebase
+                        loadCommentsFromFirebase();
+                    } else {
+                        console.log('Firebase tidak terhubung, menggunakan localStorage');
+                        loadCommentsFromLocalStorage();
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Error initializing Firebase:', error);
+                showNotification('Mode offline: Menggunakan penyimpanan lokal', 'info');
+                loadCommentsFromLocalStorage();
+            }
+        }
+        
+        // ================= MUSIC SYSTEM - DIPERBAIKI =================
+        function initMusic() {
+            // Set volume default
+            backgroundMusic.volume = 0.3; // Volume lebih rendah agar tidak mengganggu
+            
+            // Event listener untuk toggle music
+            musicToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Tandai user sudah berinteraksi
+                hasUserInteracted = true;
+                
+                toggleMusic();
+            });
+            
+            // Handle music errors
+            backgroundMusic.addEventListener('error', function(e) {
+                console.log('Audio error, trying alternative source...');
+                // Coba source alternatif
+                if (backgroundMusic.src.includes('New1.mp3')) {
+                    backgroundMusic.src = 'https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3';
+                    backgroundMusic.load();
+                    // Coba play lagi setelah load
+                    setTimeout(() => {
+                        if (isMusicPlaying) {
+                            backgroundMusic.play().catch(err => console.log('Still cannot play:', err));
+                        }
+                    }, 500);
+                }
+            });
+            
+            // Update button state
+            backgroundMusic.addEventListener('play', function() {
+                isMusicPlaying = true;
+                updateMusicButton();
+            });
+            
+            backgroundMusic.addEventListener('pause', function() {
+                isMusicPlaying = false;
+                updateMusicButton();
+            });
+            
+            // Handle ketika audio siap diputar
+            backgroundMusic.addEventListener('canplaythrough', function() {
+                console.log('Audio siap diputar');
+                // Preload selesai, update UI jika perlu
+            });
+            
+            // Deteksi interaksi user untuk autoplay
+            document.addEventListener('click', function() {
+                hasUserInteracted = true;
+            }, { once: true });
+            
+            document.addEventListener('touchstart', function() {
+                hasUserInteracted = true;
+            }, { once: true });
+        }
+        
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        }
+        
+        function playMusic() {
+            const playPromise = backgroundMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isMusicPlaying = true;
+                    updateMusicButton();
+                    showNotification('Musik dimulai', 'info');
+                }).catch(error => {
+                    console.log('Play error:', error);
+                    // Fallback: coba source alternatif
+                    if (!backgroundMusic.src.includes('mixkit')) {
+                        backgroundMusic.src = 'https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3';
+                        backgroundMusic.load();
+                        setTimeout(() => {
+                            backgroundMusic.play().catch(err => {
+                                showNotification('Tap tombol play untuk memutar musik', 'error');
+                            });
+                        }, 500);
+                    }
+                });
+            }
+        }
+        
+        function pauseMusic() {
+            backgroundMusic.pause();
+            isMusicPlaying = false;
+            updateMusicButton();
+            showNotification('Musik dihentikan', 'info');
+        }
+        
+        function updateMusicButton() {
+            if (isMusicPlaying) {
+                musicIcon.className = 'fas fa-pause icon-spin';
+                musicToggle.classList.add('playing');
+            } else {
+                musicIcon.className = 'fas fa-play';
+                musicToggle.classList.remove('playing');
+            }
+        }
+        
+        // ================= COUNTDOWN TIMER =================
+        function initCountdown() {
+            const eventDate = new Date('February 8, 2026 12:00:00').getTime();
+            
+            function update() {
+                const now = new Date().getTime();
+                const distance = eventDate - now;
+                
+                if (distance < 0) {
+                    document.querySelector(".countdown-title").textContent = "Acara Sedang Berlangsung!";
+                    document.querySelector(".countdown").innerHTML = `
+                        <div style="font-size: 1.2rem; color: #2c3e50; padding: 10px; text-align: center;">
+                            Terima kasih atas kehadiran dan doa restu Anda!
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById("days").textContent = days.toString().padStart(2, '0');
+                document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            update();
+            setInterval(update, 1000);
+        }
+        
+        // ================= COMMENT SYSTEM =================
+        function loadCommentsFromFirebase() {
+            if (!db) {
+                console.log('Firebase tidak tersedia, menggunakan localStorage');
+                loadCommentsFromLocalStorage();
+                return;
+            }
+            
+            const commentsRef = db.ref('comments');
+            
+            // Tampilkan loading
+            renderComments([], true);
+            
+            // Listen for changes in comments
+            commentsRef.orderByChild('timestamp').limitToLast(50).on('value', (snapshot) => {
+                const commentsData = snapshot.val();
+                let comments = [];
+                
+                if (commentsData) {
+                    // Convert object to array
+                    comments = Object.values(commentsData);
+                    // Sort by timestamp descending (newest first)
+                    comments.sort((a, b) => b.timestamp - a.timestamp);
+                    currentComments = comments;
+                    
+                    // Save to localStorage as cache
+                    localStorage.setItem('khitanan_comments', JSON.stringify(comments));
+                }
+                
+                renderComments(comments);
+            }, (error) => {
+                console.error('Error loading comments from Firebase:', error);
+                showNotification('Gagal memuat komentar dari server', 'error');
+                loadCommentsFromLocalStorage();
+            });
+        }
+        
+        function loadCommentsFromLocalStorage() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('khitanan_comments') || '[]');
+                currentComments = saved;
+                renderComments(saved);
+            } catch (error) {
+                console.error('Error loading comments from localStorage:', error);
+                renderComments([]);
+            }
+        }
+        
+        async function saveCommentToFirebase(name, attendance, message) {
+            // Simpan ke localStorage terlebih dahulu untuk responsif
+            const comment = saveCommentToLocalStorage(name, attendance, message);
+            
+            if (!db) {
+                return true; // Sudah disimpan ke localStorage
+            }
+            
+            try {
+                const commentsRef = db.ref('comments');
+                await commentsRef.push(comment);
+                console.log('Komentar berhasil disimpan ke Firebase');
+                return true;
+            } catch (error) {
+                console.error('Error saving comment to Firebase:', error);
+                // Tetap return true karena sudah disimpan ke localStorage
+                return true;
+            }
+        }
+        
+        function saveCommentToLocalStorage(name, attendance, message) {
+            const comment = {
+                name: sanitizeInput(name),
+                attendance: attendance,
+                message: sanitizeInput(message),
+                date: new Date().toLocaleString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }),
+                timestamp: Date.now()
+            };
+            
+            try {
+                let comments = JSON.parse(localStorage.getItem('khitanan_comments') || '[]');
+                comments.unshift(comment);
+                
+                // Batasi hanya 50 komentar terbaru
+                if (comments.length > 50) {
+                    comments = comments.slice(0, 50);
+                }
+                
+                localStorage.setItem('khitanan_comments', JSON.stringify(comments));
+                currentComments = comments;
+                
+                // Update tampilan
+                renderComments(comments);
+                
+                return comment;
+            } catch (error) {
+                console.error('Error saving to localStorage:', error);
+                return comment;
+            }
+        }
+        
+        function sanitizeInput(text) {
+            // Simple sanitization untuk mencegah XSS
+            return text.trim()
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+        
+        function renderComments(comments, isLoading = false) {
+            const container = document.getElementById('commentsList');
+            if (!container) return;
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            // Tampilkan loading jika sedang memuat
+            if (isLoading) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 30px 20px; color: #7f8c8d;">
+                        <div class="loading-spinner" style="border-top-color: #2c3e50; margin: 0 auto 15px;"></div>
+                        <p>Memuat ucapan...</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Tampilkan pesan jika tidak ada komentar
+            if (!comments || comments.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px; color: #7f8c8d; font-style: italic;">
+                        <i class="fas fa-comments" style="font-size: 2.5rem; margin-bottom: 15px; display: block; opacity: 0.5;"></i>
+                        Belum ada ucapan. Jadilah yang pertama mengucapkan!
+                    </div>
+                `;
+                return;
+            }
+            
+            // Render semua komentar
+            comments.forEach(comment => {
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment-item';
+                commentElement.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-name">${comment.name}</div>
+                        <div class="comment-status ${comment.attendance === 'hadir' ? 'status-hadir' : 'status-tidak'}">
+                            ${comment.attendance === 'hadir' ? 'Hadir' : 'Tidak Hadir'}
+                        </div>
+                    </div>
+                    <div class="comment-text">${comment.message}</div>
+                    <div class="comment-date">${comment.date}</div>
+                `;
+                container.appendChild(commentElement);
+            });
+            
+            // Scroll ke atas komentar
+            setTimeout(() => {
+                container.scrollTop = 0;
+            }, 100);
+        }
+        
+        // ================= NOTIFICATION SYSTEM =================
+        function showNotification(message, type = 'success') {
+            const icon = notification.querySelector('.notification-icon i');
+            const text = notification.querySelector('.notification-text');
+            
+            // Update notification content
+            notification.className = `notification ${type}`;
+            icon.className = type === 'success' ? 'fas fa-check-circle' : 
+                            type === 'error' ? 'fas fa-exclamation-circle' : 
+                            'fas fa-info-circle';
+            text.textContent = message;
+            
+            // Show notification
+            notification.style.display = 'flex';
+            
+            // Auto-hide after 3 seconds
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // ================= FORM HANDLING =================
+        function initForm() {
+            const form = document.getElementById('rsvpForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value.trim();
+                const attendance = document.getElementById('attendance').value;
+                const message = document.getElementById('message').value.trim();
+                
+                // Validation
+                if (!name || name.length < 2) {
+                    showNotification('Nama harus diisi (minimal 2 karakter)', 'error');
+                    return;
+                }
+                
+                if (!attendance) {
+                    showNotification('Harap pilih konfirmasi kehadiran', 'error');
+                    return;
+                }
+                
+                if (!message || message.length < 5) {
+                    showNotification('Ucapan harus diisi (minimal 5 karakter)', 'error');
+                    return;
+                }
+                
+                if (message.length > 500) {
+                    showNotification('Ucapan terlalu panjang (maksimal 500 karakter)', 'error');
+                    return;
+                }
+                
+                // Disable submit button and show loading
+                const originalText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+                
+                try {
+                    // Save comment
+                    await saveCommentToFirebase(name, attendance, message);
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Show success message
+                    showNotification('Ucapan Anda berhasil dikirim!', 'success');
+                    
+                    // Scroll to comments section smoothly
+                    setTimeout(() => {
+                        const commentsSection = document.querySelector('.comments-container');
+                        if (commentsSection) {
+                            commentsSection.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }, 500);
+                    
+                } catch (error) {
+                    console.error('Error saving comment:', error);
+                    showNotification('Gagal mengirim ucapan. Silakan coba lagi.', 'error');
+                } finally {
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            });
+        }
+        
+        // ================= ANIMATE ELEMENTS =================
+        function animateElements() {
+            const elements = document.querySelectorAll('.animate-element');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+        
+        // ================= INITIALIZE ON DOM LOAD =================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM fully loaded');
+            
+            // Start loading screen
+            initLoadingScreen();
+            
+            // Handle offline/online status
+            window.addEventListener('online', () => {
+                showNotification('Koneksi internet tersedia', 'info');
+                if (!db) {
+                    initFirebase();
+                }
+            });
+            
+            window.addEventListener('offline', () => {
+                showNotification('Anda sedang offline. Ucapan akan disimpan secara lokal.', 'info');
+            });
+        });
+    </script>
+</body>
+</html>

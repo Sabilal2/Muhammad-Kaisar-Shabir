@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasyakuran Khitanan Muhammad Kaisar Shabir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+            background: #0a1929;
+        }
+        
+        .page-one {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .background-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a1929, #005792);
+        }
+        
+        .background-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85));
+            z-index: -1;
+        }
+        
+        .main-content {
+            max-width: 800px;
+            padding: 40px 30px;
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            margin: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+        }
+        
+        .profile-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 25px;
+            border: 5px solid rgba(255, 221, 64, 0.8);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            position: relative;
+            background: linear-gradient(135deg, #005792, #003a5e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #005792, #003a5e);
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .child-name {
+            font-size: 3rem;
+            margin: 10px 0 20px;
+            color: #fff;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .child-name::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ffdd40, transparent);
+        }
+        
+        .to {
+            font-size: 1.8rem;
+            margin: 25px 0;
+            color: #ffdd40;
+            font-weight: 500;
+        }
+        
+        .invitation-text {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin: 30px 0;
+            padding: 0 20px;
+            max-width: 700px;
+            opacity: 0.9;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin-top: 40px;
+        }
+        
+        .open-btn {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #333;
+            border: none;
+            padding: 20px 45px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .open-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .open-btn i {
+            font-size: 1.8rem;
+            color: #005792;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.8rem;
+            }
+            
+            .profile-circle {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .child-name {
+                font-size: 2.5rem;
+            }
+            
+            .to {
+                font-size: 1.5rem;
+            }
+            
+            .invitation-text {
+                font-size: 1.2rem;
+            }
+            
+            .open-btn {
+                padding: 18px 35px;
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.4rem;
+            }
+            
+            .profile-circle {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .child-name {
+                font-size: 2rem;
+            }
+            
+            .to {
+                font-size: 1.3rem;
+            }
+            
+            .invitation-text {
+                font-size: 1.1rem;
+            }
+            
+            .open-btn {
+                padding: 16px 30px;
+                font-size: 1.2rem;
+                min-height: 50px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .animate-circle {
+            animation: fadeInScale 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <section class="page-one" id="pageOne">
+        <div class="background-container">
+            <img src="img/Mesjid.jpg" 
+                 alt="Background Khitanan" 
+                 class="background-img"
+                 onerror="this.style.display='none'">
+            <div class="overlay"></div>
+        </div>
+        
+        <div class="main-content">
+            <h1 class="title animate">Tasyakuran Khitanan</h1>
+            
+            <div class="profile-circle animate-circle">
+                <img src="img/image.png" 
+                     alt="Foto Muhammad Kaisar Shabir" 
+                     class="profile-img"
+                     onerror="this.style.display='none'">
+                </div>
+            </div>
+            
+            <div class="child-name animate">Muhammad Kaisar Shabir</div>
+            
+            <div class="to animate">Kepada Bapak/Ibu/Saudara</div>
+            
+            <p class="invitation-text animate">
+                Tanpa Mengurangi Rasa Hormat, Kami Mengundang Anda Untuk Berhadir Di Acara Tasyakuran Khitan Kami.
+            </p>
+            
+            <div class="button-container animate">
+                <a href="halaman_undangan.html" class="open-btn" id="openInvitation">
+                    <i class="fas fa-envelope-open-text"></i>
+                    Buka Undangan
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Efek animasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate, .animate-circle');
+            
+            animatedElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = '';
+                }, index * 200);
+            });
+            
+            // Untuk touch devices
+            const openBtn = document.getElementById('openInvitation');
+            if (openBtn) {
+                openBtn.addEventListener('touchstart', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                openBtn.addEventListener('touchend', function() {
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(0)';
+                    }, 100);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
